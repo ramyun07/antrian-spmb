@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrian SPMB - SMA Negeri 1 Magetan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/queue.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="header-text">
+                    <h1>SMA NEGERI 1 MAGETAN</h1>
+                    <h2>SISTEM ANTRIAN SPMB</h2>
+                    <p class="subtitle">Seleksi Penerimaan Murid Baru</p>
+                </div>
+            </div>
+            <div class="datetime">
+                <div id="current-date"></div>
+                <div id="current-time"></div>
+            </div>
+        </header>
+
+        <main>
+            <div class="display-section">
+                <div class="display-container">
+                    <h3><i class="fas fa-ticket-alt"></i> NOMOR ANTRIAN TERAKHIR</h3>
+                    <div class="display-number" id="current-number-display">
+                        A001
+                    </div>
+                    <div class="display-info">
+                        <div class="display-operator">
+                            <span class="label">Operator:</span>
+                            <span id="current-operator-display">Operator 1 - Administrasi</span>
+                        </div>
+                        <div class="display-status">
+                            <span class="label">Status:</span>
+                            <span id="current-status" class="status-pending">Menunggu Dipanggil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="announcement">
+                    <h3><i class="fas fa-bullhorn"></i> INFORMASI</h3>
+                    <div class="announcement-content">
+                        <p id="announcement-text">Silakan menunggu nomor antrian Anda dipanggil</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="queue-section">
+                <div class="queue-controls">
+                    <h3><i class="fas fa-sliders-h"></i> PANEL KONTROL ANTRIAN</h3>
+                    
+                    <div class="control-group">
+                        <div class="control-item">
+                            <label for="queue-number"><i class="fas fa-hashtag"></i> Nomor Antrian</label>
+                            <div class="queue-input">
+                                <button class="queue-btn minus" id="decrement-number">-</button>
+                                <input type="text" id="queue-number" value="A001" readonly>
+                                <button class="queue-btn plus" id="increment-number">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="control-item">
+                            <label for="operator-select"><i class="fas fa-user-tie"></i> Operator Tujuan</label>
+                            <select id="operator-select">
+                                <option value="1">Operator 1 - Administrasi</option>
+                                <option value="2">Operator 2 - Verifikasi Dokumen</option>
+                                <option value="3">Operator 3 - Tes Akademik</option>
+                                <option value="4">Operator 4 - Wawancara</option>
+                                <option value="5">Operator 5 - Pendaftaran Ulang</option>
+                                <option value="6">Operator 6 - Pembayaran</option>
+                                <option value="7">Operator 7 - Konseling</option>
+                                <option value="8">Operator 8 - Pengambilan Seragam</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-item full-width">
+                            <button id="call-button" class="call-button">
+                                <i class="fas fa-volume-up"></i> PANGGIL ANTRIAN
+                            </button>
+                            <button id="next-button" class="next-button">
+                                <i class="fas fa-forward"></i> ANTRIAN BERIKUTNYA
+                            </button>
+                            <button id="reset-button" class="reset-button">
+                                <i class="fas fa-redo"></i> RESET ANTRIAN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="queue-list-container">
+                    <h3><i class="fas fa-list-ol"></i> DAFTAR ANTRIAN</h3>
+                    <div class="queue-list" id="queue-list">
+                        <!-- Daftar antrian akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="operators-section">
+                <h3><i class="fas fa-users"></i> STATUS OPERATOR</h3>
+                <div class="operators-grid" id="operators-grid">
+                    <!-- Status operator akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p><i class="fas fa-map-marker-alt"></i> Jl. Pangeran Diponegoro No. 10, Magetan, Jawa Timur</p>
+            <p><i class="fas fa-phone"></i> (0351) 123456 | <i class="fas fa-envelope"></i> spmb@sman1magetan.sch.id</p>
+            <p class="copyright">&copy; 2023 SMA Negeri 1 Magetan. Sistem Antrian Digital SPMB.</p>
+        </footer>
+    </div>
+
+    <div class="audio-container">
+        <audio id="queue-sound" preload="auto">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="call-sound" preload="auto">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
